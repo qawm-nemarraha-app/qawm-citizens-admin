@@ -19,13 +19,14 @@
  *   projects       id, village_id, idea_id, title, category, progress, status(active|done|proposed), financial_report_status(draft|approved|null), before_text, after_text, before_after_status
  *   project_stages id, project_id, name, stage_date, status(pending|in_progress|done), sort_order
  *   vol_teams id,name,leader_name | vol_members id,team_id,user_id,joined_at | vol_attendance id,task_id,user_id,qr_token,checked_in_at | vol_badges id,user_id,badge,awarded_at,awarded_by
- *   volunteer_tasks id,title,team_id,starts_at,capacity,status   (UI-only: registered, hours)
- *   volunteer_hours id,user_id,task_id,hours,status(pending|approved|rejected),approved_by,approved_at   (UI-only: proposed_by)
- *   blood_campaigns id,village_id,title,org,campaign_date,capacity,reg_open,status | blood_registrations campaign_id,name,phone,blood_type,contact_pref   (UI-only: confirmed)
+ *   volunteer_tasks id,title,team_id,starts_at,ends_at,capacity,status   (registered = count of vol_attendance rows for the task; duration = ends_at - starts_at; logged hours = sum of approved volunteer_hours)
+ *   volunteer_hours id,user_id,task_id,hours,status(pending|approved|rejected),proposed_by(uuid null),approved_by,approved_at
+ *   blood_campaigns id,village_id,title,org,campaign_date,capacity,reg_open,status | blood_registrations campaign_id,name,phone,blood_type,contact_pref,confirmed(bool default false)
  *   ideas id,village_id,user_id,title,body,category,status(new|published|studying|needs_info|approved|became_project|implemented|not_feasible),admin_reply,rejection_reason
- *   idea_votes idea_id,user_id | idea_history id,idea_id,status,note,changed_by,created_at | idea_comments id,idea_id,user_id,author_name,body,hidden,hidden_by,hidden_at | idea_comment_reports id,comment_id,user_id,created_at   (UI-only: reason)
+ *   idea_votes idea_id,user_id | idea_history id,idea_id,status,note,changed_by,created_at | idea_comments id,idea_id,user_id,author_name,body,hidden,hidden_by,hidden_at | idea_comment_reports id,comment_id,user_id,reason,created_at  (staff may DELETE report rows: dismiss/keep)
  *   reports, report_status_history, report_events, audit_log(action,entity,entity_id,meta)
- *   UI-only extras in mock: vol_attendance.verified_by/absent, badge definitions (list in community.js), blood_registrations.confirmed.
+ *   vol_attendance task_id,user_id,qr_token,checked_in_at,verified_by(uuid) (absent = checked_in_at null after the task starts) | badge_defs id,badge(key stored in vol_badges.badge),name,condition | manual badge grant = vol_badges.awarded_by not null.
+ *   Per the partner's final schema answers. NOTE: the mock UI of v0.9/v1.0 still reads some of these through the earlier UI-only fields, see BUILD-NOTES.
  */
 (function(){
   const C=window.QAWM_CFG=window.QAWM_CFG||{};
