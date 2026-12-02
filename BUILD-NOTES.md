@@ -13,3 +13,9 @@ ASSUMED (not in the partner map, please confirm names or tell us what to use):
 - initiatives.registered (count of registrations; table name unknown), blood_registrations.confirmed
 - ideas.votes (should come from idea_votes count), ideas.author (join profiles), idea_comments.reason/flags (reports table unknown)
 - idea status values used: review, published, study, rejected, converted
+
+## Fonts and icons (extracted from the PDF with pdffonts / pdftohtml)
+Embedded fonts: NotoKufiArabic-Bold, -SemiBold, -Medium; NotoSansArabic Regular, Medium, SemiBold, Bold, Black; LiberationSans (+Bold) and DejaVuSans only for symbols like "·", "›", "/" and Latin text (URL bar, "W" labels).
+How the admin frame uses them: Kufi Bold = page titles, brand name, village name, avatar letter, KPI numbers, card titles. Sans Arabic SemiBold = table headers, buttons, chips, field labels, sidebar section titles. Sans Arabic Medium = sidebar items, filters, search. Sans Arabic Regular = body and table cells, active sidebar item, badges.
+The build bundles these as woff files in fonts/ (Noto fonts are OFL licensed, free to ship). Before v0.7 the CSS only named the fonts, so a device without them fell back to Tahoma; now they load from fonts/.
+Icons: the 56 icon shapes in icons.js come from the PDF vector paths (ids listed in icons.js), not from an icon library.
