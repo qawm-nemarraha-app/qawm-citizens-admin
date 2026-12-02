@@ -1,2 +1,2 @@
-// logo: 'project' (default, the project seal), 'crest' (site crest), 'pdf' (gold box with tree as drawn in the PDF). Older note: 'crest' (default, public site crest) or 'pdf' (gold box with tree, as drawn in the PDF). Mock mode: no backend, sample data in memory. For the partner Supabase set mock:false and fill url and key (public anon key only).
+// logo: 'project' (default, the project seal; favicon is the gear-badge icon). Other values: 'crest' (site crest), 'pdf' (gold box with tree as drawn in the PDF). Change the logo value below to switch.
 window.QAWM_CFG={mock:true,logo:'project',demoCounts:{volunteers:214},url:'',key:''};
