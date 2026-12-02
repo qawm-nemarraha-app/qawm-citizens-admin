@@ -1,22 +1,37 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قوم نعمرها · لوحة الإدارة</title>
 <style>
-:root{--g:#1f5c3f;--g50:#eaf3ee;--bg:#f6f3ea;--line:#ded8c8;--ink:#1b2a22;--danger:#c0392b}
+:root{--g:#1f5c3f;--sb:#123D2C;--gold:#c8962e;--g50:#eaf3ee;--bg:#f6f3ea;--line:#e6e0d0;--ink:#1b2a22;--mu:#6d6857;--danger:#c0392b}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
-header{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:12px}
-header b{color:var(--g);font-size:18px}header .sp{flex:1}
-#app{display:flex;min-height:calc(100vh - 52px)}nav{width:210px;background:#fff;border-left:1px solid var(--line);padding:10px;flex:none}
-nav a{display:block;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--ink);margin-bottom:2px}nav a.on{background:var(--g50);color:var(--g);font-weight:700}
-nav h4{margin:12px 8px 4px;font-size:11px;color:#8a8574}main{flex:1;padding:20px;overflow:auto}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#faf8f1;font-size:12px;color:#6d6857}
-button{font:inherit;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:8px;padding:6px 12px;cursor:pointer}button.p{background:var(--g);color:#fff}button.d{border-color:var(--danger);color:var(--danger)}
-input,select,textarea{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.f{margin-bottom:10px}.f label{display:block;font-size:12px;color:#6d6857;margin-bottom:3px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-width:640px}
-.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;min-width:140px}.kpi b{display:block;font-size:24px;color:var(--g)}
-.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--g50);color:var(--g);font-size:12px}
-#login{max-width:340px;margin:80px auto}.err{color:var(--danger);margin:8px 0}h2{margin:0 0 14px}.bar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+svg{vertical-align:middle}
+#app{display:flex;min-height:100vh}
+nav{width:236px;background:var(--sb);color:#dfe9e3;padding:14px 10px;flex:none;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;color:#fff;font-size:17px}.logo{width:34px;height:34px;border-radius:10px;background:#f3e6c4;display:flex;align-items:center;justify-content:center}
+nav h4{margin:14px 10px 4px;font-size:11px;color:#8fb09f;font-weight:600}
+nav a{display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:13px;border-radius:9px;cursor:pointer;color:#dfe9e3;margin-bottom:2px}nav a svg{color:#b9d0c4;stroke:currentColor}
+nav a:hover{background:rgba(255,255,255,.07)}nav a.on{background:#2e7a55;color:#fff;font-weight:700}
+nav a span{flex:1}.bd{background:var(--gold);color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:1px 7px;display:none}
+.mw{flex:1;min-width:0}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2}
+.vsw{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#faf8f1}.vsw span{font-size:11px;color:var(--mu)}
+.srch{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#faf8f1;width:280px}.srch input{border:0;background:none;padding:8px 0;outline:0}
+.sp{flex:1}.bell,.lo{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;padding:0;color:var(--ink)}
+.who{font-size:13px}.av{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+main{padding:22px 28px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}.bc{font-size:12px;color:var(--mu);margin-bottom:2px}.ph h2{margin:0;font-size:22px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs a{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}.tabs a.on{background:var(--g);color:#fff;border-color:var(--g)}
+.cd{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}.cd.pad{padding:18px;max-width:680px}.ch{padding:14px 16px;font-weight:700;border-bottom:1px solid var(--line)}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.g2 .cd{margin-bottom:0}.g2+.g2{margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.kp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer}.kp b{display:block;font-size:30px;color:var(--g)}.kp b.red{color:var(--danger)}.kp span{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}th{background:#faf8f1;font-size:12px;color:var(--mu);font-weight:600}tr:last-child td{border-bottom:0}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--g50);color:var(--g)}.chip.red{background:#fbe5e1;color:var(--danger)}.chip.gold{background:#f8edd2;color:#8a6410}.chip.blue{background:#e1ecf8;color:#2b5d99}.chip.gray{background:#eee;color:#666}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer}button.p{background:var(--g);color:#fff;border-color:var(--g)}button.d{border-color:var(--danger);color:var(--danger)}button.sm{padding:4px 10px;font-size:12px}button.wide{width:100%}
+input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.f{margin-bottom:12px}.f label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+.act{list-style:none;margin:0;padding:6px 16px}.act li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.act li:last-child{border:0}.mu{color:var(--mu)}
+.bars{display:flex;gap:14px;align-items:flex-end;height:170px;padding:16px}.bw{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.br{width:100%;max-width:46px;background:var(--g);border-radius:6px 6px 0 0}.br.gold{background:var(--gold)}.bw small{color:var(--mu);font-size:11px}
+.al{display:flex;gap:10px;align-items:center;margin:12px 16px;padding:10px 12px;border-radius:10px;font-size:13px}.al.warn{background:#fdf1d6}.al.info{background:#e1ecf8}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center}.lg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;width:340px;text-align:center}.lg .logo{margin:0 auto 8px;width:50px;height:50px}.lg h1{margin:4px 0}.lg .f{text-align:right}.err{color:var(--danger);margin:8px 0;font-size:13px}
+.bar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
 </style></head><body>
-<header><b>قوم نعمرها</b><span>لوحة الإدارة · تطبيق الأهالي</span><span class="sp"></span><span id="who"></span><button id="out" style="display:none">خروج</button></header>
 <div id="root"></div>
-<script src="supabase.js"></script><script src="app.js"></script></body></html>
+<script src="supabase.js"></script><script src="icons.js"></script><script src="app.js"></script></body></html>
