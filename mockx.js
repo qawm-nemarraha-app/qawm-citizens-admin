@@ -23,9 +23,9 @@ const E={
  vol_members:[{id:'vm1',team_id:'tm1',user_id:U.ah,joined_at:D(90)},{id:'vm2',team_id:'tm2',user_id:U.mn,joined_at:D(80)},{id:'vm3',team_id:'tm1',user_id:U.mo,joined_at:D(40)},{id:'vm4',team_id:'tm1',user_id:U.hs,joined_at:D(30),_nolist:true}]
   .concat(reps(39,i=>({id:id('vmf'),team_id:'tm1',user_id:'u-f1-'+i,joined_at:D(20),_nolist:true})),reps(27,i=>({id:id('vmg'),team_id:'tm2',user_id:'u-f2-'+i,joined_at:D(20),_nolist:true})),reps(15,i=>({id:id('vmh'),team_id:'tm3',user_id:'u-f3-'+i,joined_at:D(20),_nolist:true}))),
  volunteer_tasks:[
-  {id:'t1',title:'تنظيف الشارع الرئيسي',team_id:'tm1',starts_at:A(12,12,8),capacity:20,registered:12,hours:3,status:'open'},
-  {id:'t2',title:'توزيع الشتلات',team_id:'tm2',starts_at:A(12,6,9),capacity:10,registered:5,hours:2,status:'open'},
-  {id:'t3',title:'مساعدة كبار السن',team_id:'tm3',starts_at:A(12,10,10),capacity:20,registered:20,hours:4,status:'full'}],
+  {id:'t1',title:'تنظيف الشارع الرئيسي',team_id:'tm1',starts_at:A(12,12,8),ends_at:A(12,12,11),capacity:20,status:'open'},
+  {id:'t2',title:'توزيع الشتلات',team_id:'tm2',starts_at:A(12,6,9),ends_at:A(12,6,11),capacity:10,status:'open'},
+  {id:'t3',title:'مساعدة كبار السن',team_id:'tm3',starts_at:A(12,10,10),ends_at:A(12,10,14),capacity:20,status:'full'}],
  volunteer_hours:[
   {id:'h1',user_id:U.ah,task_id:'t1',hours:3,proposed_by:'أحمد (قائد)',status:'pending',created_at:D(1)},
   {id:'h2',user_id:U.mn,task_id:'t2',hours:2,proposed_by:'م. إسلام',status:'pending',created_at:D(3)},
@@ -40,7 +40,9 @@ const E={
  vol_attendance:[
   {id:'va1',task_id:'t1',user_id:U.ah,qr_token:'qr-1',checked_in_at:new Date(2026,11,12,8,4).toISOString(),verified_by:'م. إسلام'},
   {id:'va2',task_id:'t1',user_id:U.mn,qr_token:'qr-2',checked_in_at:null},
-  {id:'va3',task_id:'t1',user_id:U.hs,qr_token:'qr-3',checked_in_at:null,absent:true}],
+  {id:'va3',task_id:'t2',user_id:U.hs,qr_token:'qr-3',checked_in_at:null}]
+  .concat(reps(9,i=>({id:id('vaf'),task_id:'t1',user_id:'u-f1-'+i,qr_token:'qr-f1-'+i,checked_in_at:null,_nolist:true})),reps(5,i=>({id:id('vag'),task_id:'t2',user_id:'u-f2-'+i,qr_token:'qr-f2-'+i,checked_in_at:null,_nolist:true})),reps(20,i=>({id:id('vah'),task_id:'t3',user_id:'u-f3-'+(i%15),qr_token:'qr-f3-'+i,checked_in_at:null,_nolist:true}))),
+ badge_defs:[{id:'bd1',badge:'start',name:'البداية',condition:'أول مهمة'},{id:'bd2',badge:'active',name:'متطوع نشيط',condition:'5 مهام'},{id:'bd3',badge:'silver',name:'متطوع فضي',condition:'25 ساعة'}],
  vol_badges:[].concat(
   reps(1,()=>({id:id('vb'),user_id:U.ah,badge:'start',awarded_at:D(60),awarded_by:null})),
   [[U.ah,3],[U.mn,3],[U.mo,3]].flatMap(x=>reps(x[1],i=>({id:id('vb'),user_id:x[0],badge:'extra'+i,awarded_at:D(20),awarded_by:null,_nolist:true}))),
