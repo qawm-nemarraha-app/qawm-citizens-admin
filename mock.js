@@ -29,7 +29,8 @@ const db={
  app_settings:[{key:'slider_max',value:'5'},{key:'slider_auto_rotate',value:'true'},{key:'slider_auto_rotate_seconds',value:'6'}],
  audit_log:[],slides:[]
 };
-(function(){for(let k=0;k<10;k++)db.reports.push({id:"rx"+k,report_no:1000-k,user_id:P3,title:"بلاغ تجريبي "+(k+1),description:"(تجريبي)",category:"نظافة",status:"new",priority:"normal",assigned_to:null,is_demo:true,created_at:D(8+k)});for(let k=0;k<6;k++)db.ideas.push({id:"ix"+k,title:"فكرة تجريبية "+(k+1),body:"",status:"new",category:"شباب",created_at:D(3+k)})})();
+Object.assign(db,window.MOCK_EXTRA||{});
+(function(){for(let k=0;k<10;k++)db.reports.push({id:"rx"+k,report_no:1000-k,user_id:P3,title:"بلاغ تجريبي "+(k+1),description:"(تجريبي)",category:"نظافة",status:"new",priority:"normal",assigned_to:null,is_demo:true,created_at:D(8+k)});for(let k=0;k<6;k++)db.ideas.push({_nolist:true,id:"ix"+k,title:"فكرة تجريبية "+(k+1),body:"",status:"new",category:"شباب",created_at:D(3+k)})})();
 let sess=null;let seq=5000;const uid=()=>'g'+(++seq);
 function q(t){const st={t,f:[],o:null,lim:null,op:'select',row:null,count:false,head:false,single:false};
  const run=()=>{let rows=(db[t]||[]).slice();
