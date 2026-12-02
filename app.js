@@ -1,4 +1,4 @@
-const CFG=window.QAWM_CFG||{};const SB=CFG.mock?window.mockClient():supabase.createClient(CFG.url,CFG.key);
+const CFG=window.QAWM_CFG||{};const SB=window.createDataClient();
 const CHV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6d6857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';const LOGO=k=>CFG.logo==='project'?`<img class="${k==='lg'?'lgimg':'bimg'} pj" src="logo-project.png" alt="">`:CFG.logo==='pdf'?`<span class="gbox ${k}">${ic(55,k==='lg'?30:20,'#123d2c')}</span>`:`<img class="${k==='lg'?'lgimg':'bimg'}" src="logo.png" alt="">`;window.VIL={id:null,name:'أم عجرم'};const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=(k,l,t='text',o)=>({k,l,t,o});
 const R={
